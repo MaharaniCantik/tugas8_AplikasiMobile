@@ -1,53 +1,55 @@
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-import 'package:tugas_8/firebase_options.dart';
-import 'package:tugas_8/login_screen.dart';
-import 'package:tugas_8/notification_service.dart';
-import 'package:tugas_8/userinfo_screen.dart';
-import 'package:firebase_messaging/firebase_messaging.dart'; 
-
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
-  runApp(const MyApp());
-  // Inisialisasi notifikasi (izin, token, listener)                  // BARU
-  await NotificationService.init();
+plugins {
+    id("com.android.application")
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id("dev.flutter.flutter-gradle-plugin")
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+android {
+    namespace = "com.example.flutter_firebase"
+    compileSdk = 37
+    ndkVersion = flutter.ndkVersion
 
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Firebase Auth',
-      navigatorKey: navigatorKey,
-      theme: ThemeData(primarySwatch: Colors.purple),
-      home: const AuthWrapper(),
-    );
-  }
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.example.flutter_firebase"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
+        // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
+        // You can force using the value of versionCode by specifying the -P force-version-code-ignoring-abi=true
+        // flag during build.
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so flutter run --release works.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 
-class AuthWrapper extends StatelessWidget {
-  const AuthWrapper({super.key});
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
 
-  @override
-  Widget build(BuildContext context) {
-    return StreamBuilder<User?>(
-      stream: FirebaseAuth.instance.authStateChanges(),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
-        }
-        if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
-        }
-        return const LoginScreen();
-      },
-    );
-  }
+flutter {
+    source = "../.."
+}
+
+dependencies {                                         // <-- BARU
+    // Wajib untuk flutter_local_notifications 
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

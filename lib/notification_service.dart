@@ -1,21 +1,20 @@
 import 'dart:convert';
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:tugas_8/firebase_options.dart';
+
 import 'package:tugas_8/notification_detail_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-@pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
-  debugPrint('[FCM] Data: ${message.data}');
-  // Catatan: notifikasi di system tray sudah ditampilkan otomatis oleh
-  // Android jika payload memiliki bagian "notification".
-}
+// @pragma('vm:entry-point')
+// Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+//   debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
+//   debugPrint('[FCM] Data: ${message.data}');
+//   // Catatan: notifikasi di system tray sudah ditampilkan otomatis oleh
+//   // Android jika payload memiliki bagian "notification".
+// }
 
 class NotificationService {
   NotificationService._();
@@ -139,9 +138,7 @@ class NotificationService {
   static void _openDetail(Map<String, dynamic> data) {
     void push() {
       navigatorKey.currentState?.push(
-        MaterialPageRoute(
-          builder: (_) => NotificationDetailScreen(data: data),
-        ),
+        MaterialPageRoute(builder: (_) => NotificationDetailScreen(data: data)),
       );
     }
 

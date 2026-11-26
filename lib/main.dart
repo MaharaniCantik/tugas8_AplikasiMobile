@@ -1,3 +1,4 @@
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -7,33 +8,42 @@ import 'package:tugas_8/notification_service.dart';
 import 'package:tugas_8/userinfo_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 
+Future<void> initializeFirebase() async {
+  if (Firebase.apps.isNotEmpty) return;
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } on FirebaseException catch (e) {
+    if (e.code != 'duplicate-app') {
+      rethrow;
+    }
+
+    debugPrint('[Firebase] App sudah terinisialisasi.');
+  }
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  }
+  await initializeFirebase();
 
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  FirebaseMessaging.onBackgroundMessage(
+    firebaseMessagingBackgroundHandler,
+  );
 
   runApp(const MyApp());
-
-  // Sementara jangan aktifkan dulu.
-  // NotificationService.init();
 }
 
 @pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  if (Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  }
+Future<void> firebaseMessagingBackgroundHandler(
+  RemoteMessage message,
+) async {
+  await initializeFirebase();
 
-  debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
-  debugPrint('[FCM] Data: ${message.data}');
+  debugPrint('[FCM] BACKGROUND: ${message.messageId}');
+  debugPrint('[FCM] DATA: ${message.data}');
 }
 
 class MyApp extends StatelessWidget {
@@ -60,12 +70,16 @@ class AuthWrapper extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
           );
         }
+
         if (snapshot.hasData) {
           return UserInfoScreen(user: snapshot.data!);
         }
+
         return const LoginScreen();
       },
     );

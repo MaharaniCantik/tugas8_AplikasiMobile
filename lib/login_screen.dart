@@ -50,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Login Forebase')),
+      appBar: AppBar(title: Text('Login Firebase')),
       body: Padding(
         padding: EdgeInsetsGeometry.all(20),
         child: Column(
