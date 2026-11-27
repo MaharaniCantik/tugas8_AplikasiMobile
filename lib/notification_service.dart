@@ -1,20 +1,28 @@
 import 'dart:convert';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
+import 'package:tugas_8/firebase_options.dart';
 import 'package:tugas_8/notification_detail_screen.dart';
 
+/// Kunci global Navigator, supaya kita bisa pindah halaman
+/// dari luar widget (misalnya saat notifikasi di-klik).
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-// @pragma('vm:entry-point')
-// Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-//   debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
-//   debugPrint('[FCM] Data: ${message.data}');
-//   // Catatan: notifikasi di system tray sudah ditampilkan otomatis oleh
-//   // Android jika payload memiliki bagian "notification".
-// }
+
+/// HANDLER BACKGROUND / TERMINATED
+/// - Wajib fungsi top-level (di luar class).
+/// - Wajib diberi @pragma('vm:entry-point') agar tidak dibuang saat build release.
+/// - Dipanggil saat pesan masuk ketika aplikasi di background / mati.
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  debugPrint('[FCM] Pesan BACKGROUND: ${message.messageId}');
+  debugPrint('[FCM] Data: ${message.data}');
+  // Catatan: notifikasi di system tray sudah ditampilkan otomatis oleh
+  // Android jika payload memiliki bagian "notification".
+}
 
 class NotificationService {
   NotificationService._();

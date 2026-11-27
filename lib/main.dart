@@ -34,6 +34,7 @@ void main() async {
   );
 
   runApp(const MyApp());
+  await NotificationService.init();
 }
 
 @pragma('vm:entry-point')
