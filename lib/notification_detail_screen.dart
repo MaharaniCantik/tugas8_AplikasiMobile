@@ -9,14 +9,24 @@ class NotificationDetailScreen extends StatelessWidget {
     final extraData = Map<String, dynamic>.from(data)
       ..remove('title')
       ..remove('body');
-
+    final String kategori = data['kategori']?.toString() ?? 'pengumuman';
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Notifikasi')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Icon(Icons.shopping_cart, size: 80, color: Colors.orange),
+          Icon(
+            kategori == 'promo'
+                ? Icons.shopping_cart
+                : kategori == 'tugas'
+                ? Icons.book
+                : kategori == 'peringatan'
+                ? Icons.warning
+                : Icons.notifications,
+            size: 80,
+            color: kategori == 'promo' ? Colors.orange : Colors.blue,
+          ),
           const SizedBox(height: 16),
           Text(
             data['title']?.toString() ?? '-',
@@ -47,6 +57,5 @@ class NotificationDetailScreen extends StatelessWidget {
         ],
       ),
     );
-
   }
 }
