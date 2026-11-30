@@ -37,23 +37,23 @@ Project ini dibuat untuk mengimplementasikan dan menguji sistem pengiriman notif
 
 ### 2. Notification Dashboard (Alternative)
 
-![Notification Dashboard 2](screenshots/notif_dashboard2.jpeg)
+![Notification Dashboard 2](screenshoots/notif_dashboard2.jpeg)
 
 ### 3. Notification
 
-![Notification](screenshots/notif1.jpeg)
+![Notification](screenshoots/notif1.jpeg)
 
 ### 4. Detail Notification - Keranjang
 
-![Detail Keranjang](screenshots/detailnotif_keranjang.jpeg)
+![Detail Keranjang](screenshoots/detailnotif_keranjang.jpeg)
 
 ### 5. Detail Notification - Pengumuman
 
-![Detail Pengumuman](screenshots/detailnotif_pengumuman.jpeg)
+![Detail Pengumuman](screenshoots/detailnotif_pengumuman.jpeg)
 
 ### 6. Detail Notification - Tugas
 
-![Detail Tugas](screenshots/detailnotif-tugas.jpeg)
+![Detail Tugas](screenshoots/detailnotif-tugas.jpeg)
 
 ## 🚀 Installation
 
