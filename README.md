@@ -33,7 +33,7 @@ Project ini dibuat untuk mengimplementasikan dan menguji sistem pengiriman notif
 
 ### 1. Notification Dashboard
 
-![Notification Dashboard](screenshots/notif_dashboard.jpeg)
+![Notification Dashboard](screenshoots/notif_dashboard.jpeg)
 
 ### 2. Notification Dashboard (Alternative)
 
