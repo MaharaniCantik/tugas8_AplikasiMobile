@@ -7,7 +7,7 @@ import 'package:tugas_8/fcm_token_card.dart';
 import 'package:tugas_8/models/user_profile.dart';
 import 'package:tugas_8/notification_service.dart';
 import 'package:tugas_8/screens/inbox_screen.dart';
-import 'package:tugas_8/screens/profile_screen.dart';
+import 'package:tugas_8/screens/profile_screens.dart';
  
 /// Dashboard setelah login (pengganti UserInfoScreen di materi 7).
 ///
