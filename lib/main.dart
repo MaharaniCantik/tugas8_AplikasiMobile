@@ -1,12 +1,12 @@
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:tugas_8/firebase_options.dart';
 import 'package:tugas_8/login_screen.dart';
 import 'package:tugas_8/notification_service.dart';
-import 'package:tugas_8/userinfo_screen.dart';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:tugas_8/screens/dashboard_screen.dart';
 
 Future<void> initializeFirebase() async {
   if (Firebase.apps.isNotEmpty) return;
@@ -29,18 +29,14 @@ void main() async {
 
   await initializeFirebase();
 
-  FirebaseMessaging.onBackgroundMessage(
-    firebaseMessagingBackgroundHandler,
-  );
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   runApp(const MyApp());
   await NotificationService.init();
 }
 
 @pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(
-  RemoteMessage message,
-) async {
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await initializeFirebase();
 
   debugPrint('[FCM] BACKGROUND: ${message.messageId}');
@@ -72,16 +68,16 @@ class AuthWrapper extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
+            body: Center(child: CircularProgressIndicator()),
           );
         }
-
         if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
-
         return const LoginScreen();
       },
     );
