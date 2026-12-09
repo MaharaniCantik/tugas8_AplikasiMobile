@@ -1,37 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:tugas_8/api/api_service.dart';
 import 'package:tugas_8/models/user_profile.dart';
- 
+
 /// Halaman ubah profil → PUT /api/me
 /// Mengembalikan UserProfile terbaru lewat Navigator.pop jika berhasil disimpan.
 class ProfileScreen extends StatefulWidget {
   final UserProfile profile;
- 
+
   const ProfileScreen({super.key, required this.profile});
- 
+
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
- 
+
 class _ProfileScreenState extends State<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.profile.name);
   late final _nim = TextEditingController(text: widget.profile.nim);
   late final _prodi = TextEditingController(text: widget.profile.prodi);
-  late final _angkatan =
-      TextEditingController(text: widget.profile.angkatan?.toString());
+  late final _angkatan = TextEditingController(
+    text: widget.profile.angkatan?.toString(),
+  );
   late final _phone = TextEditingController(text: widget.profile.phone);
- 
+
   bool _saving = false;
   String? _error;
- 
+
   /// Error per field dari server (422 / 409), contoh {"nim": "NIM sudah terdaftar"}
   Map<String, String> _serverErrors = {};
- 
+
   Future<void> _save() async {
     // 1. Validasi di sisi aplikasi dulu (hemat request)
     if (!_formKey.currentState!.validate()) return;
- 
+
     setState(() {
       _saving = true;
       _error = null;
@@ -47,9 +48,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         phone: _phone.text.trim().isEmpty ? null : _phone.text.trim(),
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profil tersimpan')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Profil tersimpan')));
       Navigator.pop(context, updated);
     } on ApiException catch (e) {
       // 3. Validasi di sisi server (misalnya NIM sudah dipakai orang lain)
@@ -61,7 +62,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (mounted) setState(() => _saving = false);
     }
   }
- 
+
   @override
   void dispose() {
     for (final c in [_name, _nim, _prodi, _angkatan, _phone]) {
@@ -69,10 +70,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
     super.dispose();
   }
- 
+
   String? _required(String? value) =>
       (value == null || value.trim().isEmpty) ? 'Wajib diisi' : null;
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,9 +83,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text(widget.profile.email,
-                style: const TextStyle(color: Colors.grey),
-                textAlign: TextAlign.center),
+            Text(
+              widget.profile.email,
+              style: const TextStyle(color: Colors.grey),
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 16),
             if (_error != null) ...[
               Text(_error!, style: const TextStyle(color: Colors.red)),
@@ -156,4 +159,3 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
-

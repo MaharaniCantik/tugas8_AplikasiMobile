@@ -10,7 +10,7 @@ class ApiConfig {
  
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:5000/api',
+    defaultValue: 'http://192.168.1.6:5000/api',
   );
  
   /// Batas waktu menunggu respons server.

@@ -15,7 +15,7 @@ class AppNotification {
   final String targetType;
   final DateTime createdAt;
   final bool isRead;
- 
+
   const AppNotification({
     required this.id,
     required this.title,
@@ -26,7 +26,7 @@ class AppNotification {
     required this.createdAt,
     required this.isRead,
   });
- 
+
   factory AppNotification.fromJson(Map<String, dynamic> json) {
     return AppNotification(
       id: json['id'] as int,
@@ -39,21 +39,22 @@ class AppNotification {
       isRead: json['is_read'] as bool,
     );
   }
- 
+
   /// Format Map yang dipakai NotificationDetailScreen (sama seperti dari FCM).
   Map<String, dynamic> toDetailMap() => {
-        'title': title,
-        'body': body,
-        ...data,
-        'notification_id': id.toString(),
-      };
+  ...data,
+  'title': title,
+  'body': body,
+  'kategori': data['kategori'],
+  'image_url': imageUrl,
+  'notification_id': id.toString(),
+};
 }
- 
+
 /// Hasil GET /api/me/notifications: daftar + jumlah belum dibaca.
 class NotificationPage {
   final List<AppNotification> items;
   final int unreadCount;
- 
+
   const NotificationPage({required this.items, required this.unreadCount});
 }
-

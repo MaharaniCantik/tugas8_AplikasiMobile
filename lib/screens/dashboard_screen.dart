@@ -1,5 +1,5 @@
 import 'dart:async';
- 
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:tugas_8/api/api_service.dart';
@@ -8,7 +8,7 @@ import 'package:tugas_8/models/user_profile.dart';
 import 'package:tugas_8/notification_service.dart';
 import 'package:tugas_8/screens/inbox_screen.dart';
 import 'package:tugas_8/screens/profile_screens.dart';
- 
+
 /// Dashboard setelah login (pengganti UserInfoScreen di materi 7).
 ///
 /// Saat dibuka:
@@ -17,35 +17,37 @@ import 'package:tugas_8/screens/profile_screens.dart';
 ///   3. GET  /api/me/notifications?unread=1 → jumlah belum dibaca (badge)
 class DashboardScreen extends StatefulWidget {
   final User user;
- 
+
   const DashboardScreen({super.key, required this.user});
- 
+
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
- 
+
 class _DashboardScreenState extends State<DashboardScreen> {
   late Future<UserProfile> _profileFuture;
   int _unread = 0;
   StreamSubscription? _messageSub;
- 
+
   @override
   void initState() {
     super.initState();
     _profileFuture = _syncWithBackend();
     // Ada notifikasi masuk saat aplikasi dibuka → perbarui badge
-    _messageSub = NotificationService.onForegroundMessage.listen((_) => _loadUnread());
+    _messageSub = NotificationService.onForegroundMessage.listen(
+      (_) => _loadUnread(),
+    );
   }
- 
+
   @override
   void dispose() {
     _messageSub?.cancel();
     super.dispose();
   }
- 
+
   Future<UserProfile> _syncWithBackend() async {
     final profile = await ApiService.login();
- 
+
     // Daftarkan device. Jika gagal, profil tetap ditampilkan.
     try {
       final token = await NotificationService.getToken();
@@ -53,11 +55,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     } on ApiException catch (e) {
       debugPrint('[API] Gagal mendaftarkan device: $e');
     }
- 
+
     _loadUnread();
     return profile;
   }
- 
+
   Future<void> _loadUnread() async {
     try {
       final page = await ApiService.getNotifications(unreadOnly: true);
@@ -66,9 +68,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       debugPrint('[API] Gagal memuat jumlah belum dibaca: $e');
     }
   }
- 
+
   void _retry() => setState(() => _profileFuture = _syncWithBackend());
- 
+
   Future<void> _logout() async {
     // Hapus token dari backend agar HP ini tidak menerima notifikasi user ini lagi
     try {
@@ -79,17 +81,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
     await FirebaseAuth.instance.signOut();
   }
- 
+
   Future<void> _openProfile(UserProfile profile) async {
     final updated = await Navigator.push<UserProfile>(
       context,
       MaterialPageRoute(builder: (_) => ProfileScreen(profile: profile)),
     );
+
     if (updated != null) {
-      setState(() => _profileFuture = Future.value(updated));
+      debugPrint('=== DATA DITERIMA DARI PROFILE SCREEN ===');
+      debugPrint('Nama: ${updated.name}');
+      debugPrint('NIM: ${updated.nim}');
+      debugPrint('Prodi: ${updated.prodi}');
+
+      if (!mounted) return;
+
+      setState(() {
+        _profileFuture = Future.value(updated);
+      });
     }
   }
  
+
   Future<void> _openInbox() async {
     await Navigator.push(
       context,
@@ -97,7 +110,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
     _loadUnread();
   }
- 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -135,9 +148,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: [
                     const Icon(Icons.cloud_off, size: 64, color: Colors.grey),
                     const SizedBox(height: 12),
-                    Text(snapshot.error.toString(), textAlign: TextAlign.center),
+                    Text(
+                      snapshot.error.toString(),
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: 12),
-                    ElevatedButton(onPressed: _retry, child: const Text('Coba lagi')),
+                    ElevatedButton(
+                      onPressed: _retry,
+                      child: const Text('Coba lagi'),
+                    ),
                   ],
                 ),
               ),
@@ -148,7 +167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
     );
   }
- 
+
   Widget _buildProfile(UserProfile p) {
     final photo = p.photoUrl ?? widget.user.photoURL;
     return ListView(
@@ -159,15 +178,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
             radius: 48,
             backgroundImage: photo != null ? NetworkImage(photo) : null,
             child: photo == null
-                ? Text(p.displayName[0].toUpperCase(),
-                    style: const TextStyle(fontSize: 36))
+                ? Text(
+                    p.displayName[0].toUpperCase(),
+                    style: const TextStyle(fontSize: 36),
+                  )
                 : null,
           ),
         ),
         const SizedBox(height: 12),
-        Text(p.displayName,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+        Text(
+          p.displayName,
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+        ),
         Text(p.email, textAlign: TextAlign.center),
         const SizedBox(height: 16),
         if (!p.isComplete)
@@ -202,7 +225,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: ListTile(
             leading: const Icon(Icons.inbox),
             title: const Text('Kotak Masuk'),
-            subtitle: Text(_unread > 0 ? '$_unread belum dibaca' : 'Semua sudah dibaca'),
+            subtitle: Text(
+              _unread > 0 ? '$_unread belum dibaca' : 'Semua sudah dibaca',
+            ),
             trailing: const Icon(Icons.chevron_right),
             onTap: _openInbox,
           ),
@@ -216,11 +241,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ],
     );
   }
- 
-  Widget _row(String label, String? value) => ListTile(
-        dense: true,
-        title: Text(label, style: const TextStyle(color: Colors.grey)),
-        trailing: Text(value ?? '-', style: const TextStyle(fontSize: 15)),
-      );
-}
 
+  Widget _row(String label, String? value) => ListTile(
+    dense: true,
+    title: Text(label, style: const TextStyle(color: Colors.grey)),
+    trailing: Text(value ?? '-', style: const TextStyle(fontSize: 15)),
+  );
+}
