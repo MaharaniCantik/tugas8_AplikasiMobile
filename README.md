@@ -33,7 +33,7 @@ Project ini dibuat untuk mengimplementasikan dan menguji sistem pengiriman notif
 
 ### 1. Notification
 
-![Notification Dashboard](screenshoots/notif_deny.jpeg)
+![Notification Dashboard](screenshoots/notif_deny.png)
 
 ### 2. Notification
 
