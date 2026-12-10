@@ -31,29 +31,29 @@ Project ini dibuat untuk mengimplementasikan dan menguji sistem pengiriman notif
 
 ## 📸 Application Screenshots test di hp teman
 
-### 1. Notification
+### 1. Notification deny
 
 ![Notification Dashboard](screenshoots/notif_deny.png)
 
-### 2. Notification
+### 2. Notification ilyas
 
 ![Notification Dashboard 2](screenshoots/notif_ilyas.jpeg)
 
-### 3. Notification
+### 3. Notification rival
 
 ![Notification](screenshoots/notif_rival.jpeg)
 
-### 4. Detail Notification
+### 4. Notification rafly
 
 ![Detail Keranjang](screenshoots/notif_rafly.jpeg)
 
-### 5. Detail Notification
+### 5. Notification firlo
 
 ![Detail Pengumuman](screenshoots/notif_firlo.jpeg)
 
-### 6. Detail Notification - Tugas
+### 6. Device
 
-![Detail Tugas](screenshoots/data_device.jpeg)
+![Detail Tugas](screenshoots/data_device.png)
 
 ## 🚀 Installation
 
@@ -80,11 +80,61 @@ Jalankan aplikasi:
 ```bash
 flutter run
 ```
+📥 Cara Download APK
 
-## 🧪 Notification Testing
+Ikuti langkah-langkah berikut untuk mengunduh aplikasi:
 
-Pengujian awal pengiriman notifikasi dilakukan menggunakan Postman untuk memastikan proses pengiriman notifikasi melalui Firebase Cloud Messaging berjalan dengan baik sebelum diintegrasikan dengan aplikasi Flutter.
+Buka halaman Releases pada repository ini.
 
+Pilih versi aplikasi terbaru yang ingin diunduh.
+
+Scroll ke bagian Assets.
+
+Klik file app-release.apk untuk mengunduh aplikasi.
+
+Tunggu hingga proses download selesai.
+
+📲 Cara Install APK
+
+Setelah APK berhasil diunduh:
+
+Buka folder Downloads di HP Android.
+
+Cari file app-release.apk.
+
+Ketuk file APK tersebut.
+
+Jika muncul peringatan keamanan, izinkan instalasi dari sumber tersebut.
+
+Tekan tombol Install.
+
+Tunggu hingga proses instalasi selesai.
+
+Buka aplikasi dan mulai gunakan.
+
+⚠️ Catatan
+
+Aplikasi ditujukan untuk perangkat Android.
+
+Pastikan koneksi internet aktif saat menggunakan aplikasi.
+
+Beberapa fitur membutuhkan koneksi ke server backend.
+
+Server backend harus tersedia agar fitur yang terhubung ke API dapat digunakan.
+
+Jika mengalami kendala instalasi atau penggunaan, silakan hubungi pengembang.
+
+🔄 Update Aplikasi
+
+Untuk mendapatkan versi terbaru:
+
+Kunjungi halaman GitHub Releases.
+
+Pilih release terbaru.
+
+Unduh APK terbaru.
+
+Instal pembaruan aplikasi.
 ## 👨‍💻 Developer
 
 **Maharani**
