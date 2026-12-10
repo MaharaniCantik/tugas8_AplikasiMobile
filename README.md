@@ -29,31 +29,31 @@ Project ini dibuat untuk mengimplementasikan dan menguji sistem pengiriman notif
 4. Aplikasi Flutter menerima notifikasi melalui Firebase.
 5. Pengguna dapat membuka notifikasi untuk melihat detail informasi sesuai payload yang diterima.
 
-## 📸 Application Screenshots
+## 📸 Application Screenshots test di hp teman
 
-### 1. Notification Dashboard
+### 1. Notification
 
-![Notification Dashboard](screenshoots/notif_dashboard.jpeg)
+![Notification Dashboard](screenshoots/notif_deny.jpeg)
 
-### 2. Notification Dashboard (Alternative)
+### 2. Notification
 
-![Notification Dashboard 2](screenshoots/notif_dashboard2.jpeg)
+![Notification Dashboard 2](screenshoots/notif_ilyas.jpeg)
 
 ### 3. Notification
 
-![Notification](screenshoots/notif1.jpeg)
+![Notification](screenshoots/notif_rival.jpeg)
 
-### 4. Detail Notification - Keranjang
+### 4. Detail Notification
 
-![Detail Keranjang](screenshoots/detailnotif_keranjang.jpeg)
+![Detail Keranjang](screenshoots/notif_rafly.jpeg)
 
-### 5. Detail Notification - Pengumuman
+### 5. Detail Notification
 
-![Detail Pengumuman](screenshoots/detailnotif_pengumuman.jpeg)
+![Detail Pengumuman](screenshoots/notif_firlo.jpeg)
 
 ### 6. Detail Notification - Tugas
 
-![Detail Tugas](screenshoots/detailnotif-tugas.jpeg)
+![Detail Tugas](screenshoots/data_device.jpeg)
 
 ## 🚀 Installation
 
