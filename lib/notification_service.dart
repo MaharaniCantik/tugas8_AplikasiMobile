@@ -11,6 +11,7 @@ import 'package:tugas_8/api/api_service.dart';
 import 'package:tugas_8/firebase_options.dart';
 import 'package:tugas_8/notification_detail_screen.dart';
 import 'package:http/http.dart' as http;
+import 'package:tugas_8/screens/chat_room_screen.dart';
 
 /// Kunci global Navigator, supaya kita bisa pindah halaman
 /// dari luar widget (misalnya saat notifikasi di-klik).
