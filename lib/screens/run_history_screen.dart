@@ -1,10 +1,10 @@
 
 import 'package:flutter/material.dart';
-import 'package:login_firebase/api/api_service.dart';
-import 'package:login_firebase/models/run.dart';
-import 'package:login_firebase/screens/run_detail_screen.dart';
-import 'package:login_firebase/screens/run_screen.dart';
-import 'package:login_firebase/widgets/run_widgets.dart';
+import 'package:tugas_8/api/api_service.dart';
+import 'package:tugas_8/models/run.dart';
+import 'package:tugas_8/screens/run_detail_screen.dart';
+import 'package:tugas_8/screens/run_screen.dart';
+import 'package:tugas_8/widgets/run_widgets.dart';
  
 /// [Materi 12] Riwayat lari user yang login — data dari GET /api/me/runs.
 ///
