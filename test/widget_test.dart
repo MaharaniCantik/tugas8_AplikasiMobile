@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:tugas_8/main.dart';
 
-import 'package:flutter_test/flutter_test.dart';
+
 import 'package:tugas_8/models/app_notification.dart';
 import 'package:tugas_8/models/user_profile.dart';
 

@@ -10,7 +10,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:tugas_8/api/api_service.dart';
 import 'package:tugas_8/firebase_options.dart';
 import 'package:tugas_8/notification_detail_screen.dart';
-import 'package:http/http.dart' as http;
 import 'package:tugas_8/screens/chat_room_screen.dart';
 
 /// Kunci global Navigator, supaya kita bisa pindah halaman
@@ -142,61 +141,34 @@ class NotificationService {
   /// Menampilkan notifikasi saat aplikasi di FOREGROUND.
   /// Android TIDAK menampilkan notifikasi FCM secara otomatis
   /// jika aplikasi sedang dibuka, jadi kita tampilkan sendiri.
-
-  /// Menampilkan notifikasi saat aplikasi di FOREGROUND.
   static Future<void> _showForegroundNotification(RemoteMessage message) async {
     debugPrint('[FCM] Pesan FOREGROUND: ${message.notification?.title}');
-
-    _foregroundController.add(message);
-
+    _foregroundController.add(message); // [Materi 9]
     final notification = message.notification;
     if (notification == null) return;
 
-    // Ambil URL gambar dari data payload atau notification Android.
-    final imageUrl =
-        message.data['image_url']?.toString() ?? notification.android?.imageUrl;
-
-    ByteArrayAndroidBitmap? bigPicture;
-
-    // Download gambar jika URL tersedia.
-    if (imageUrl != null && imageUrl.isNotEmpty) {
-      try {
-        final response = await http
-            .get(Uri.parse(imageUrl))
-            .timeout(const Duration(seconds: 15));
-
-        if (response.statusCode == 200) {
-          bigPicture = ByteArrayAndroidBitmap(response.bodyBytes);
-          debugPrint('[FCM] Gambar berhasil diunduh.');
-        } else {
-          debugPrint('[FCM] Gagal mengunduh gambar: ${response.statusCode}');
-        }
-      } catch (e) {
-        debugPrint('[FCM] Error download gambar: $e');
-      }
-    }
-
-    final androidDetails = AndroidNotificationDetails(
-      _channel.id,
-      _channel.name,
-      channelDescription: _channel.description,
-      importance: Importance.max,
-      priority: Priority.high,
-      icon: '@mipmap/ic_launcher',
-      styleInformation: bigPicture != null
-          ? BigPictureStyleInformation(
-              bigPicture,
-              contentTitle: notification.title,
-              summaryText: notification.body,
-            )
-          : null,
-    );
+    // [Materi 10] Pesan dari chat yang SEDANG DIBUKA → tidak perlu pop-up,
+    // ruang chat sudah memperbarui dirinya lewat stream di atas.
+    final isChat = message.data['type'] == 'chat';
+    if (isChat && message.data['chat_id'] == '${ChatRoomScreen.activeChatId}')
+      return;
 
     await _localNotif.show(
-      id: notification.hashCode,
+      id: isChat
+          ? 100000 + (int.tryParse('${message.data['chat_id']}') ?? 0)
+          : notification.hashCode,
       title: notification.title,
       body: notification.body,
-      notificationDetails: NotificationDetails(android: androidDetails),
+      notificationDetails: NotificationDetails(
+        android: AndroidNotificationDetails(
+          _channel.id,
+          _channel.name,
+          channelDescription: _channel.description,
+          importance: Importance.max,
+          priority: Priority.high,
+          icon: '@mipmap/ic_launcher',
+        ),
+      ),
       payload: jsonEncode(_messageToMap(message)),
     );
   }
@@ -213,9 +185,19 @@ class NotificationService {
   /// Buka halaman detail notifikasi.
   static void _openDetail(Map<String, dynamic> data) {
     void push() {
-      navigatorKey.currentState?.push(
-        MaterialPageRoute(builder: (_) => NotificationDetailScreen(data: data)),
-      );
+      final Widget page;
+      if (data['type'] == 'chat') {
+        final chatId = int.parse('${data['chat_id']}');
+        if (ChatRoomScreen.activeChatId == chatId) return; // sudah terbuka
+        page = ChatRoomScreen(
+          chatId: chatId,
+          title: '${data['chat_title'] ?? data['title']}',
+          avatarSeed: int.tryParse('${data['sender_id']}') ?? chatId,
+        );
+      } else {
+        page = NotificationDetailScreen(data: data);
+      }
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => page));
     }
 
     // Jika Navigator belum siap (aplikasi baru start), tunggu frame pertama.

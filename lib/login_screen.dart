@@ -21,14 +21,11 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
-     
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _pwController.text.trim(),
       );
     } on FirebaseAuthException catch (e) {
-     
-
       setState(() {
         _errorMessage = '${e.code}: ${e.message}';
       });
