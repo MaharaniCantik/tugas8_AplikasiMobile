@@ -1,15 +1,12 @@
+
 import 'package:flutter/material.dart';
 import 'package:tugas_8/models/activity.dart';
 import 'package:tugas_8/utils/chat_format.dart';
 
-/// [Materi 10] Widget penyusun Dashboard baru (kartu, statistik, aksi cepat).
-
 const _hijau = Color(0xFF008069);
 
-/// Warna pastel dari sebuah warna (untuk latar ikon)
 Color pastel(Color c) => Color.lerp(c, Colors.white, 0.85)!;
 
-/// Judul kecil di atas setiap bagian ("Statistik", "Aktivitas Terbaru", ...)
 class SectionTitle extends StatelessWidget {
   final String text;
 
@@ -17,17 +14,22 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 20, 4, 8),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        style: TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w600,
+          color: theme.colorScheme.onSurface,
+        ),
       ),
     );
   }
 }
 
-/// Kartu putih membulat dengan bayangan tipis. Bisa diketuk jika [onTap] diisi.
 class DashboardCard extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
@@ -42,21 +44,25 @@ class DashboardCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Material(
-      color: Colors.white,
+      color: theme.colorScheme.surfaceContainer,
       elevation: 1,
       shadowColor: Colors.black26,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
         onTap: onTap,
-        child: Padding(padding: padding, child: child),
+        child: Padding(
+          padding: padding,
+          child: child,
+        ),
       ),
     );
   }
 }
 
-/// Ikon di dalam lingkaran pastel
 class IconBubble extends StatelessWidget {
   final IconData icon;
   final Color color;
@@ -74,13 +80,15 @@ class IconBubble extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(color: pastel(color), shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: pastel(color),
+        shape: BoxShape.circle,
+      ),
       child: Icon(icon, color: color, size: size * 0.5),
     );
   }
 }
 
-/// Kartu statistik: ikon, angka besar, label, keterangan kecil
 class StatCard extends StatelessWidget {
   final IconData icon;
   final Color color;
@@ -101,6 +109,8 @@ class StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return DashboardCard(
       onTap: onTap,
       child: Column(
@@ -110,13 +120,26 @@ class StatCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             value,
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+              color: theme.colorScheme.onSurface,
+            ),
           ),
-          Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
+          Text(
+            label,
+            style: TextStyle(
+              fontWeight: FontWeight.w500,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
           const SizedBox(height: 2),
           Text(
             caption,
-            style: const TextStyle(fontSize: 12, color: Colors.black54),
+            style: TextStyle(
+              fontSize: 12,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),
@@ -124,7 +147,6 @@ class StatCard extends StatelessWidget {
   }
 }
 
-/// Tombol kotak "Aksi Cepat": ikon + label pendek
 class QuickAction extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -139,9 +161,14 @@ class QuickAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return DashboardCard(
       onTap: onTap,
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
+      padding: const EdgeInsets.symmetric(
+        vertical: 14,
+        horizontal: 4,
+      ),
       child: Column(
         children: [
           Icon(icon, color: _hijau, size: 26),
@@ -150,7 +177,11 @@ class QuickAction extends StatelessWidget {
             label,
             textAlign: TextAlign.center,
             maxLines: 2,
-            style: const TextStyle(fontSize: 11.5, height: 1.2),
+            style: TextStyle(
+              fontSize: 11.5,
+              height: 1.2,
+              color: theme.colorScheme.onSurface,
+            ),
           ),
         ],
       ),
@@ -158,16 +189,21 @@ class QuickAction extends StatelessWidget {
   }
 }
 
-/// Satu baris "Aktivitas Terbaru"
 class ActivityTile extends StatelessWidget {
   final RecentActivity activity;
   final VoidCallback onTap;
 
-  const ActivityTile({super.key, required this.activity, required this.onTap});
+  const ActivityTile({
+    super.key,
+    required this.activity,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final isChat = activity.kind == ActivityKind.chat;
+    final theme = Theme.of(context);
+
     return ListTile(
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12),
@@ -181,19 +217,27 @@ class ActivityTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
-          fontWeight: activity.unread ? FontWeight.w600 : FontWeight.normal,
+          fontWeight: activity.unread
+              ? FontWeight.w600
+              : FontWeight.normal,
+          color: theme.colorScheme.onSurface,
         ),
       ),
       subtitle: Text(
         activity.subtitle,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
       ),
       trailing: Text(
         formatWaktuDaftar(activity.time),
         style: TextStyle(
           fontSize: 12,
-          color: activity.unread ? _hijau : Colors.black45,
+          color: activity.unread
+              ? _hijau
+              : theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );

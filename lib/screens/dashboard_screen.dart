@@ -251,27 +251,44 @@ class _DashboardScreenState extends State<DashboardScreen> {
       builder: (context, snapshot) {
         final profile = snapshot.data;
         return Scaffold(
-          appBar: AppBar(
-            title: const Text('Dashboard'),
-            actions: [
-              // [Materi 10] tombol chat + jumlah pesan belum dibaca
-              IconButton(
-                tooltip: 'Chat',
-                onPressed: _openChats,
-                icon: Badge(
-                  isLabelVisible: _chatUnread > 0,
-                  backgroundColor: ChatColors.accent,
-                  label: Text('$_chatUnread'),
-                  child: const Icon(Icons.chat),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Info & Logout',
-                onPressed: () => _showInfo(profile),
-                icon: const Icon(Icons.info_outline),
-              ),
-            ],
-          ),
+         appBar: AppBar(
+  title: const Text('Dashboard'),
+  actions: [
+    // Tombol tema
+    IconButton(
+      tooltip: widget.isDarkMode
+          ? 'Dark Mode Aktif'
+          : 'Light Mode Aktif',
+      icon: Icon(
+        widget.isDarkMode
+            ? Icons.dark_mode
+            : Icons.light_mode,
+      ),
+      onPressed: () {
+        widget.onThemeChanged(!widget.isDarkMode);
+      },
+    ),
+
+    // Tombol Chat
+    IconButton(
+      tooltip: 'Chat',
+      onPressed: _openChats,
+      icon: Badge(
+        isLabelVisible: _chatUnread > 0,
+        backgroundColor: ChatColors.accent,
+        label: Text('$_chatUnread'),
+        child: const Icon(Icons.chat),
+      ),
+    ),
+
+    // Tombol Info & Logout
+    IconButton(
+      tooltip: 'Info & Logout',
+      onPressed: () => _showInfo(profile),
+      icon: const Icon(Icons.info_outline),
+    ),
+  ],
+),
           body: _buildBody(snapshot),
         );
       },
@@ -333,12 +350,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text(
-                        (_runTotals?.totalRuns ?? 0) > 0
-                            ? 'Total ${formatJarak(_runTotals!.totalDistanceM)} km • ${_runTotals!.totalRuns} lari'
-                            : 'Lacak jarak, waktu & pace lari Anda',
-                        style: const TextStyle(color: Colors.black54),
-                      ),
+                     Text(
+  (_runTotals?.totalRuns ?? 0) > 0
+      ? 'Total ${formatJarak(_runTotals!.totalDistanceM)} km • ${_runTotals!.totalRuns} lari'
+      : 'Lacak jarak, waktu & pace lari Anda',
+  style: TextStyle(
+  color: Theme.of(context).brightness == Brightness.dark
+      ? Colors.white70
+      : Colors.black54,
+),
+),
                     ],
                   ),
                 ),
@@ -369,10 +390,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                       ),
                       Text(
-                        _chatUnread > 0
-                            ? '$_chatUnread pesan belum dibaca'
-                            : 'Kirim pesan ke teman & dosen',
-                        style: const TextStyle(color: Colors.black54),
+                       _chatUnread > 0
+    ? '$_chatUnread pesan belum dibaca'
+    : 'Kirim pesan ke teman & dosen',
+style: TextStyle(
+  color: Theme.of(context).colorScheme.onSurfaceVariant,
+),
                       ),
                     ],
                   ),
@@ -501,8 +524,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       : 'Lengkapi profil Anda (NIM & prodi) →',
                   style: TextStyle(
                     color: p.isComplete
-                        ? Colors.black54
-                        : Colors.orange.shade800,
+    ? Theme.of(context).colorScheme.onSurfaceVariant
+    : Colors.orange.shade800,
                   ),
                 ),
               ],

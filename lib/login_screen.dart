@@ -1,3 +1,4 @@
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'registrasi_screen.dart';
@@ -10,8 +11,7 @@ class LoginScreen extends StatefulWidget {
     super.key,
     required this.isDarkMode,
     required this.onThemeChanged,
-    });
-  
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -20,7 +20,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _pwController = TextEditingController();
-  
 
   bool _isLoading = false;
   String? _errorMessage;
@@ -40,9 +39,11 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _pwController.text.trim(),
       );
     } on FirebaseAuthException catch (e) {
-      setState(() {
-        _errorMessage = '${e.code}: ${e.message}';
-      });
+      if (mounted) {
+        setState(() {
+          _errorMessage = '${e.code}: ${e.message}';
+        });
+      }
     } finally {
       if (mounted) {
         setState(() {
@@ -69,24 +70,32 @@ class _LoginScreenState extends State<LoginScreen> {
     TextInputType keyboardType = TextInputType.text,
     Widget? suffixIcon,
   }) {
+    final theme = Theme.of(context);
+
     return TextField(
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboardType,
+      style: TextStyle(
+        color: theme.colorScheme.onSurface,
+      ),
       decoration: InputDecoration(
         hintText: hint,
+        hintStyle: TextStyle(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
         prefixIcon: Icon(
           icon,
-          color: Colors.blueGrey.shade700,
+          color: theme.colorScheme.onSurfaceVariant,
         ),
-        suffixIcon:suffixIcon,
+        suffixIcon: suffixIcon,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(7),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(7),
-          borderSide: const BorderSide(
-            color: Colors.blueGrey,
+          borderSide: BorderSide(
+            color: theme.colorScheme.outline,
             width: 1.2,
           ),
         ),
@@ -114,12 +123,29 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F7F9),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: primaryColor,
         foregroundColor: Colors.white,
         title: const Text('Login'),
+        actions: [
+          IconButton(
+            tooltip: widget.isDarkMode
+                ? 'Aktifkan Light Mode'
+                : 'Aktifkan Dark Mode',
+            icon: Icon(
+              widget.isDarkMode
+                  ? Icons.dark_mode
+                  : Icons.light_mode,
+            ),
+            onPressed: () {
+              widget.onThemeChanged(!widget.isDarkMode);
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -136,15 +162,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   size: 100,
                   color: primaryColor,
                 ),
-
                 const SizedBox(height: 30),
 
-                const Text(
+                Text(
                   'Selamat Datang!',
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: theme.colorScheme.onSurface,
                   ),
                 ),
                 const SizedBox(height: 30),
@@ -163,17 +188,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   hint: 'Password',
                   icon: Icons.lock,
                   obscure: _isObscure,
-                  suffixIcon : IconButton(
-                    icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility,
-
+                  suffixIcon: IconButton(
+                    icon: Icon(
+                      _isObscure
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _isObscure = !_isObscure;
+                      });
+                    },
                   ),
-                  onPressed: () {
-                    setState((){
-                      _isObscure = !_isObscure;
-                    });
-                  }
-                  
-                ),
                 ),
 
                 if (_errorMessage != null) ...[
@@ -196,8 +222,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _login,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFF0F5F1),
-                      foregroundColor: primaryColor,
+                      backgroundColor: primaryColor,
+                      foregroundColor: Colors.white,
                       elevation: 2,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(50),
@@ -205,7 +231,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: _isLoading
                         ? const CircularProgressIndicator(
-                            color: primaryColor,
+                            color: Colors.white,
                           )
                         : const Text(
                             'Login',

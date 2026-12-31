@@ -150,9 +150,9 @@ class NotificationService {
     // [Materi 10] Pesan dari chat yang SEDANG DIBUKA → tidak perlu pop-up,
     // ruang chat sudah memperbarui dirinya lewat stream di atas.
     final isChat = message.data['type'] == 'chat';
-    if (isChat && message.data['chat_id'] == '${ChatRoomScreen.activeChatId}')
+    if (isChat && message.data['chat_id'] == '${ChatRoomScreen.activeChatId}'){
       return;
-
+    }
     await _localNotif.show(
       id: isChat
           ? 100000 + (int.tryParse('${message.data['chat_id']}') ?? 0)
