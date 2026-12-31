@@ -35,8 +35,15 @@ import 'package:tugas_8/screens/run_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final User user;
+  final bool isDarkMode;
+  final ValueChanged<bool> onThemeChanged;
 
-  const DashboardScreen({super.key, required this.user});
+  const DashboardScreen({
+    super.key,
+    required this.user,
+    required this.isDarkMode,
+    required this.onThemeChanged,
+  });
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();

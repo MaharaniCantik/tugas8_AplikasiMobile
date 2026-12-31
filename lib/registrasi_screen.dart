@@ -126,7 +126,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           ),
         ),
         contentPadding: const EdgeInsets.symmetric(
-          vertical: 23,
+          vertical: 15,
           horizontal: 15,
         ),
       ),
@@ -225,11 +225,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   ),
                 ],
 
-                const SizedBox(height: 40),
+                const SizedBox(height: 30),
 
                 SizedBox(
                   width: double.infinity,
-                  height: 75,
+                  height: 50,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _register,
                     style: ElevatedButton.styleFrom(
@@ -246,7 +246,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           )
                         : const Text(
                             'Daftar',
-                            style: TextStyle(fontSize: 21),
+                            style: TextStyle(fontSize: 18),
                           ),
                   ),
                 ),

@@ -1,10 +1,10 @@
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:tugas_8/firebase_options.dart';
 import 'package:tugas_8/login_screen.dart';
 import 'package:tugas_8/notification_service.dart';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:tugas_8/screens/dashboard_screen.dart';
 
@@ -29,22 +29,40 @@ void main() async {
 
   await initializeFirebase();
 
-  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  FirebaseMessaging.onBackgroundMessage(
+    firebaseMessagingBackgroundHandler,
+  );
 
   runApp(const MyApp());
+
   await NotificationService.init();
 }
 
 @pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+Future<void> firebaseMessagingBackgroundHandler(
+  RemoteMessage message,
+) async {
   await initializeFirebase();
 
   debugPrint('[FCM] BACKGROUND: ${message.messageId}');
   debugPrint('[FCM] DATA: ${message.data}');
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  ThemeMode _themeMode = ThemeMode.system;
+
+  void _ubahTema(bool isDark) {
+    setState(() {
+      _themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,29 +70,55 @@ class MyApp extends StatelessWidget {
       title: 'Firebase Auth',
       debugShowCheckedModeBanner: false,
       navigatorKey: navigatorKey,
-       // [Materi 10] Tema hijau ala WhatsApp untuk SELURUH aplikasi
+
+      // LIGHT MODE
       theme: ThemeData(
+        useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-         seedColor: const Color(0xFF008069),
-         primary: const Color(0xFF008069),
-       ),
-       scaffoldBackgroundColor: const Color(0xFFF7F8FA),
-       appBarTheme: const AppBarTheme(
-         backgroundColor: Color(0xFF008069), // AppBar hijau
-         foregroundColor: Colors.white, // judul & ikon putih
-       ),
-       floatingActionButtonTheme: const FloatingActionButtonThemeData(
-         backgroundColor: Color(0xFF1DAA61),
-         foregroundColor: Colors.white,
-       ),
+          seedColor: const Color(0xFF008069),
+          brightness: Brightness.light,
+        ),
+        scaffoldBackgroundColor: const Color(0xFFF7F8FA),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF008069),
+          foregroundColor: Colors.white,
+        ),
+        floatingActionButtonTheme:
+            const FloatingActionButtonThemeData(
+          backgroundColor: Color(0xFF1DAA61),
+          foregroundColor: Colors.white,
+        ),
       ),
-      home: const AuthWrapper(),
+
+      // DARK MODE
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF008069),
+          brightness: Brightness.dark,
+        ),
+        scaffoldBackgroundColor: const Color(0xFF071E1A),
+      ),
+
+      themeMode: _themeMode,
+
+      home: AuthWrapper(
+        isDarkMode: _themeMode == ThemeMode.dark,
+        onThemeChanged: _ubahTema,
+      ),
     );
   }
 }
 
 class AuthWrapper extends StatelessWidget {
-  const AuthWrapper({super.key});
+  final bool isDarkMode;
+  final ValueChanged<bool> onThemeChanged;
+
+  const AuthWrapper({
+    super.key,
+    required this.isDarkMode,
+    required this.onThemeChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -83,17 +127,24 @@ class AuthWrapper extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
           );
         }
+
         if (snapshot.hasData) {
-          // [Materi 9] Dashboard baru yang terhubung ke backend API
           return DashboardScreen(
-            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
-            user: snapshot.data!,
-          );
+  user: snapshot.data!,
+  isDarkMode: isDarkMode,
+  onThemeChanged: onThemeChanged,
+);
         }
-        return const LoginScreen();
+
+        return LoginScreen(
+  isDarkMode: isDarkMode,
+  onThemeChanged: onThemeChanged,
+);
       },
     );
   }

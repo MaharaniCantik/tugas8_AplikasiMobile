@@ -1,9 +1,17 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'register_screen.dart';
+import 'registrasi_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final bool isDarkMode;
+  final ValueChanged<bool> onThemeChanged;
+
+  const LoginScreen({
+    super.key,
+    required this.isDarkMode,
+    required this.onThemeChanged,
+    });
+  
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -12,9 +20,11 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _pwController = TextEditingController();
+  
 
   bool _isLoading = false;
   String? _errorMessage;
+  bool _isObscure = true;
 
   static const Color primaryColor = Color(0xFF00866F);
 
@@ -57,6 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
     required IconData icon,
     bool obscure = false,
     TextInputType keyboardType = TextInputType.text,
+    Widget? suffixIcon,
   }) {
     return TextField(
       controller: controller,
@@ -68,6 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
           icon,
           color: Colors.blueGrey.shade700,
         ),
+        suffixIcon:suffixIcon,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(7),
         ),
@@ -86,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         contentPadding: const EdgeInsets.symmetric(
-          vertical: 23,
+          vertical: 15,
           horizontal: 15,
         ),
       ),
@@ -121,22 +133,21 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 const Icon(
                   Icons.lock_outline,
-                  size: 125,
+                  size: 100,
                   color: primaryColor,
                 ),
 
-                const SizedBox(height: 65),
+                const SizedBox(height: 30),
 
                 const Text(
-                  'Selamat Datang',
+                  'Selamat Datang!',
                   style: TextStyle(
-                    fontSize: 28,
+                    fontSize: 25,
                     fontWeight: FontWeight.bold,
                     color: Colors.black87,
                   ),
                 ),
-
-                const SizedBox(height: 60),
+                const SizedBox(height: 30),
 
                 _buildTextField(
                   controller: _emailController,
@@ -145,13 +156,24 @@ class _LoginScreenState extends State<LoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                 ),
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 18),
 
                 _buildTextField(
                   controller: _pwController,
                   hint: 'Password',
                   icon: Icons.lock,
-                  obscure: true,
+                  obscure: _isObscure,
+                  suffixIcon : IconButton(
+                    icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility,
+
+                  ),
+                  onPressed: () {
+                    setState((){
+                      _isObscure = !_isObscure;
+                    });
+                  }
+                  
+                ),
                 ),
 
                 if (_errorMessage != null) ...[
@@ -166,11 +188,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
 
-                const SizedBox(height: 55),
+                const SizedBox(height: 20),
 
                 SizedBox(
                   width: double.infinity,
-                  height: 75,
+                  height: 45,
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _login,
                     style: ElevatedButton.styleFrom(
@@ -187,12 +209,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           )
                         : const Text(
                             'Login',
-                            style: TextStyle(fontSize: 21),
+                            style: TextStyle(fontSize: 15),
                           ),
                   ),
                 ),
 
-                const SizedBox(height: 55),
+                const SizedBox(height: 20),
 
                 GestureDetector(
                   onTap: _openRegister,
